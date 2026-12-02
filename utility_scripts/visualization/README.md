@@ -16,7 +16,7 @@ This directory contains scripts for generating 3D camera plots, pie charts, and 
 - The 3D and pie scripts expect a CSV table with one row per method and frame. The sample file is:
 
 ```text
-Visualization/sample_scene_inputs/donut_per_frame_metrics.csv
+utility_scripts/visualization/sample_scene_inputs/donut_per_frame_metrics.csv
 ```
 
 Required columns:
@@ -30,31 +30,31 @@ Additional metric columns such as `recall`, `iou`, and `accuracy` can also be us
 - The 3D script also requires COLMAP text files:
 
 ```text
-Visualization/sample_scene_inputs/images.txt
-Visualization/sample_scene_inputs/points3D.txt
+utility_scripts/visualization/sample_scene_inputs/images.txt
+utility_scripts/visualization/sample_scene_inputs/points3D.txt
 ```
 
 - The radar script expects one row per method and one or more metric columns. The sample file is:
 
 ```text
-Visualization/sample_scene_inputs/efficiency_with_mean_metrics.csv
+utility_scripts/visualization/sample_scene_inputs/efficiency_with_mean_metrics.csv
 ```
 
-The radar script automatically maps common column names such as `params_M`, `speed_ms_img`, and `vram_MB` to readable labels.
+The radar script infers how to read common columns from their names (for example `params_M` as millions of parameters, `speed_ms_img` as a duration and `vram_MB` as memory). Axis labels are the column names unless `--metric-labels Column=Label` sets them, as in the command below.
 
 ## 3D Camera Plots
 
 ```bash
-python Visualization/plot_3d_cameras.py \
-  --metrics-root Visualization/sample_scene_inputs/donut_per_frame_metrics.csv \
+python utility_scripts/visualization/plot_3d_cameras.py \
+  --metrics-root utility_scripts/visualization/sample_scene_inputs/donut_per_frame_metrics.csv \
   --metric-name mAP \
   --object-prefix sample \
-  --images-path Visualization/sample_scene_inputs/images.txt \
-  --points-path Visualization/sample_scene_inputs/points3D.txt \
+  --images-path utility_scripts/visualization/sample_scene_inputs/images.txt \
+  --points-path utility_scripts/visualization/sample_scene_inputs/points3D.txt \
   --metric-scale 0-100 \
   --view-preset sample-scene \
   --point-size 0.01 \
-  --output-dir Visualization/plots/scene_3d \
+  --output-dir utility_scripts/visualization/plots/scene_3d \
   --output-format png \
   --dpi 450
 ```
@@ -64,15 +64,15 @@ Output files are named `3D_<method>.png` or `3D_<method>.pdf`.
 ## Pie Charts
 
 ```bash
-python Visualization/plot_pie_charts.py \
-  --metrics-root Visualization/sample_scene_inputs/donut_per_frame_metrics.csv \
+python utility_scripts/visualization/plot_pie_charts.py \
+  --metrics-root utility_scripts/visualization/sample_scene_inputs/donut_per_frame_metrics.csv \
   --metric-name mAP \
   --object-prefix sample \
   --metric-scale 0-100 \
   --show-percentages \
   --legend-marker-size 6 \
   --legend-font-size 8 \
-  --output-dir Visualization/plots/scene_pies \
+  --output-dir utility_scripts/visualization/plots/scene_pies \
   --output-format png \
   --dpi 300
 ```
@@ -82,9 +82,11 @@ Output files are named `pie_<method>.png` or `pie_<method>.pdf`.
 ## Radar Plot
 
 ```bash
-python Visualization/plot_radar_chart.py \
-  --input-table Visualization/sample_scene_inputs/efficiency_with_mean_metrics.csv \
-  --output-path Visualization/plots/radar/radar_plot.png \
+python utility_scripts/visualization/plot_radar_chart.py \
+  --input-table utility_scripts/visualization/sample_scene_inputs/efficiency_with_mean_metrics.csv \
+  --method-column method \
+  --metric-labels "params_M=Params (M)" "speed_ms_img=Speed (ms/img)" "vram_MB=VRAM (MB)" "mean_mAP=Mean mAP" "mean_recall=Mean recall" \
+  --output-path utility_scripts/visualization/plots/radar/radar_plot.png \
   --output-format png \
   --dpi 300
 ```

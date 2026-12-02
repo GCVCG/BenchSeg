@@ -148,4 +148,6 @@ The code written for BenchSeg is released under the MIT licence (see `LICENSE`).
 - `baselines/xmem2_r3_memory_ablation.patch`: a change to [XMem++](https://github.com/mbzuai-metaverse/XMem2), which keeps its GPL-3.0 licence.
 - `elsarticle-template-num.tex`: Elsevier's elsarticle template, under the LaTeX Project Public License 1.3 or later.
 
+The sample scene in `utility_scripts/visualization/sample_scene_inputs/` (camera poses, sparse points and per-frame metrics of the donut) is derived from FoodKit ([VolE](https://doi.org/10.1038/s41598-026-38756-5), Haroon et al., Scientific Reports, 2026) and is distributed under CC BY 4.0.
+
 The submodules keep their own licences: `tracking_models/XMem2` (a fork of XMem++, GPL-3.0), `tracking_models/sam3` ([SAM 3](https://github.com/facebookresearch/sam3), SAM License) and `src/k-mean-plusplus` ([GCVCG/k-mean-plusplus](https://github.com/GCVCG/k-mean-plusplus), Unlicense).
