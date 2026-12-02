@@ -136,3 +136,16 @@ The expected naming convention to be followed by all images to take part in the 
 - 'video_id' may be any string
 - 'frame_number' must be a zero-padded string with at least 3 digits, but can be longer than three digits (i.e, both '1_002.png' and '1_1132.png' are valid)
 - extension must be either png or jpg
+
+# Third-party code and licence
+
+The code written for BenchSeg is released under the MIT licence (see `LICENSE`). The following parts come from other projects, remain under the terms of their authors and are not covered by the MIT licence:
+
+- `src/mmseg/`: the MMSegmentation-based segmentation code of [FoodSAM](https://github.com/jamesjg/FoodSAM) (Apache-2.0), which builds on [SETR](https://github.com/fudan-zvg/SETR) (MIT) and [MMSegmentation](https://github.com/open-mmlab/mmsegmentation) (Apache-2.0), with changes for BenchSeg.
+- `src/FoodSAM_tools/`: adapted from `FoodSAM/FoodSAM_tools` of [FoodSAM](https://github.com/jamesjg/FoodSAM) (Apache-2.0).
+- `baselines/batch_foodlmm.py`: adapted from `online_demo.py` of [FoodLMM](https://github.com/YuehaoYin/FoodLMM) (Apache-2.0).
+- `baselines/SegMan/`: configuration files for [SegMAN](https://github.com/yunxiangfu2001/SegMan) (Apache-2.0), following its `segman_b_ade.py` recipe.
+- `baselines/xmem2_r3_memory_ablation.patch`: a change to [XMem++](https://github.com/mbzuai-metaverse/XMem2), which keeps its GPL-3.0 licence.
+- `elsarticle-template-num.tex`: Elsevier's elsarticle template, under the LaTeX Project Public License 1.3 or later.
+
+The submodules keep their own licences: `tracking_models/XMem2` (a fork of XMem++, GPL-3.0), `tracking_models/sam3` ([SAM 3](https://github.com/facebookresearch/sam3), SAM License) and `src/k-mean-plusplus` ([GCVCG/k-mean-plusplus](https://github.com/GCVCG/k-mean-plusplus), Unlicense).
